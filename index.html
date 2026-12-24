@@ -65,6 +65,13 @@ details{background:#EEF3EA;border-radius:20px}summary{list-style:none;cursor:poi
 .album{display:grid;grid-template-columns:1fr 1fr;gap:10px}.album img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:16px}.album figcaption{font-size:14px;margin-top:4px}
 canvas.krt{width:100%;height:min(54svh,440px);display:block;border-radius:20px;touch-action:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+.vink button{display:flex;align-items:center;gap:12px}.vink i{flex:none;width:28px;height:28px;border-radius:9px;border:2.5px solid #7E9C98}.vink [aria-pressed=true]{background:#D3F0F0;border-color:var(--t)}.vink [aria-pressed=true] i{border-color:var(--t);background:var(--t) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l5 5 9-11'/%3E%3C/svg%3E") center/80%}
+.klokken button svg{max-width:15.5vw}
+.schaal{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;background:linear-gradient(#CFEAF3,#F3FAF9);border-radius:22px;padding:58px 12px 34px;overflow:hidden}.arm{position:absolute;left:21%;right:21%;top:34px;height:10px;border-radius:5px;background:#8A5F1F;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}.voet{position:absolute;left:50%;top:30px;bottom:0;width:16px;margin-left:-8px;background:#6B4616;border-radius:8px 8px 0 0}.bak{transition:transform .6s cubic-bezier(.3,1.6,.5,1);border-bottom:9px solid #C08B35;border-radius:0 0 26px 26px;min-height:104px;display:flex;align-items:flex-end;justify-content:center}.bak span,.grond{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}.grond{background:#A9C97F;border-radius:20px;padding:10px 6px;min-height:72px}
+.kei{border:0;background:none;box-shadow:none;padding:0;width:48px;min-height:46px;position:relative}.kei svg{display:block;width:48px}.kei b{position:absolute;inset:4px 0 0;display:grid;place-items:center;font:400 20px/1 var(--d)}
+.glans{display:flex;gap:6px;justify-content:center}.glans svg{width:36px;fill:#D5E2DD}.glans .ja{fill:#FFB81F;stroke:#B87400;stroke-width:1.4}
+.stem{display:grid;gap:8px}.stem button{display:flex;gap:12px;align-items:center;text-align:left;font-weight:600;line-height:1.3;padding:8px 12px}.stem [aria-pressed=true]{border-color:var(--t);background:#D3F0F0}.stem i{flex:none;width:46px;height:46px;border-radius:50%;background:#E4EEE9;display:grid;place-items:center;font:400 24px/1 var(--d)}.stem .gez{flex:none}
+.gezichten{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gezichten button{border:0;background:none;box-shadow:none;padding:4px 0;font-size:13px;line-height:1.2;font-weight:600;display:grid;justify-items:center;align-content:start;gap:4px}.gezichten .gez{width:56px;height:56px}.gezichten .weg{opacity:.35}
 </style></head><body>
 <div id="wereld"><img src="" alt=""></div><div id="app"></div><button id="melding" aria-live="polite"></button>
 <script>
@@ -360,7 +367,7 @@ const LEGS=[
    {
     "p": 0.2,
     "w": "De beek",
-    "t": "Kom maar terug naar het begin. Bekijk onderweg de acht letters. Zoals jullie ze vonden, staat er alleen gebrabbel.",
+    "t": "Kom maar terug naar het begin. Zoals jullie de acht letters vonden, staat er alleen gebrabbel. En lees de verhalen nog eens: aan het eind stel ik er vragen over.",
     "j": "nu"
    },
    {
@@ -396,18 +403,23 @@ const STOPS=[
   ],
   "s": [
    {
-    "k": "keus",
+    "k": "vink",
     "real": 1,
-    "t": "Er zit hier iemand die een oud Groesbeeks beroep uitbeeldt. Bekijk hem goed. Wat klopt?",
+    "t": "Er zit hier iemand die een oud Groesbeeks beroep uitbeeldt. <b>Vink alles aan wat klopt.</b>",
     "o": [
-     "Hij staat, met een kist op zijn rug",
-     "Hij zit, met iets op zijn hoofd",
-     "Hij knielt, met blote voeten"
+     "Hij zit",
+     "Hij steekt een arm in de lucht",
+     "Hij heeft iets op zijn hoofd",
+     "Hij duwt een kruiwagen",
+     "Hij staat op een hoge sokkel"
     ],
-    "a": 1,
+    "a": [
+     0,
+     2
+    ],
     "h": [
-     "Loop om hem heen. Kijk naar zijn knieën en naar zijn hoofd.",
-     "Hij heeft het zich gemakkelijk gemaakt."
+     "Loop een keer helemaal om hem heen.",
+     "Er kloppen precies twee dingen."
     ]
    },
    {
@@ -419,7 +431,8 @@ const STOPS=[
      "zeven"
     ],
     "h": [
-     "Begin achteraan. Bij het derde huis was hij alles kwijt. Hoeveel moet hij er toen nog hebben gehad?",
+     "Begin achteraan, bij de lege kar.",
+     "Bij het derde huis was hij alles kwijt. Hoeveel had hij er vlak daarvoor?",
      "Bij het derde huis had hij er 1. Bij het tweede 3. En bij het eerste?"
     ]
    },
@@ -449,31 +462,40 @@ const STOPS=[
   ],
   "s": [
    {
-    "k": "tekst",
+    "k": "vink",
     "real": 1,
-    "num": 1,
-    "t": "De toren staat er nog, open en bloot. <b>Hoeveel klokken hangen erin?</b>",
+    "t": "De toren staat er nog, open en bloot. <b>Vink alles aan wat klopt.</b>",
+    "o": [
+     "Er hangen twee klokken in",
+     "Er staat een kruis bovenop",
+     "Hij is van metaal",
+     "Er zit een wijzerplaat op",
+     "Er hangt één klok in"
+    ],
     "a": [
-     "1",
-     "een",
-     "één"
+     1,
+     2,
+     4
     ],
     "h": [
-     "Ga er schuin onder staan en kijk tussen de stalen balken door.",
-     "Het zijn er minder dan twee."
+     "Ga er schuin onder staan en kijk helemaal omhoog.",
+     "Er kloppen precies drie dingen."
     ]
    },
    {
     "k": "bel",
-    "t": "De koster van toen luidde vier klokken in een vaste volgorde. Tik ze aan in de goede volgorde.",
+    "t": "De koster van toen luidde zes klokken in een vaste volgorde. Tik ze aan in de goede volgorde.",
     "r": [
      "Elke klok klinkt precies één keer.",
-     "Twee klokken die naast elkaar hangen, klinken nooit direct na elkaar.",
+     "Klokken die naast elkaar hangen, klinken nooit direct na elkaar.",
+     "Klok 5 klinkt meteen na klok 1.",
+     "Klok 6 klinkt eerder dan klok 2.",
      "De zwaarste klok klinkt als laatste."
     ],
     "h": [
-     "De zwaarste klok is de grootste. Dat is de derde van links, en die moet als laatste.",
-     "Begin niet met klok 1: dan loop je vast. Begin met klok 2."
+     "De zwaarste is de grootste. Schrijf zes streepjes op en vul die eerst in.",
+     "Klok 2 en klok 4 kunnen niet vlak voor de laatste klinken: die hangen ernaast. En klok 5 komt altijd na klok 1.",
+     "De laatste drie zijn 1, 5 en 3. Begin met klok 6."
     ]
    },
    {
@@ -507,36 +529,38 @@ const STOPS=[
   ],
   "s": [
    {
-    "k": "keus",
+    "k": "vink",
     "real": 1,
-    "t": "Bekijk het beeld op de rotonde vanaf de stoep. <b>Wie reist er mee op de rug?</b>",
+    "t": "Bekijk het beeld op de rotonde vanaf de stoep. Op de rug reist een kind mee. <b>Vink alles aan wat klopt.</b>",
     "o": [
-     "Een vogel met gespreide vleugels",
-     "Een kind in een gele broek",
-     "Een jager met een speer"
+     "Het draagt een muts",
+     "Het staat rechtop",
+     "Het wijst naar de verte",
+     "Het draagt een gele broek",
+     "Het heeft korte mouwen"
     ],
-    "a": 1,
+    "a": [
+     1,
+     3,
+     4
+    ],
     "h": [
-     "Kijk helemaal bovenop.",
-     "Het heeft twee benen en kijkt in de verte."
+     "Zoom in met je camera als het te ver weg is.",
+     "Er kloppen precies drie dingen."
     ]
    },
    {
-    "k": "tekst",
-    "num": 1,
-    "t": "Maak een tijdlijn op de stoep. <b>Eén stap is duizend jaar</b>, en waar je nu staat is vandaag. De Romeinen zijn dan nog geen twee stappen weg. De eerste mensen lieten hier ruim 10.000 jaar geleden sporen na: reken op tien stappen. Het ijs duwde de heuvels op, ongeveer 150.000 jaar geleden. <b>Hoeveel stappen lopen er tussen het ijs en die eerste mensen?</b>",
-    "a": [
-     "140",
-     "honderdveertig"
-    ],
+    "k": "kei",
+    "t": "Het ijs nam zwerfkeien mee uit het noorden. Hier liggen er negen die er precies hetzelfde uitzien, maar <b>één is iets zwaarder</b>. Je mag de weegschaal <b>twee keer</b> gebruiken. Welke kei is het?",
     "h": [
-     "Het ijs ligt op stap 150. Waar staan de eerste mensen?",
-     "150 min 10."
+     "Eén tegen één wegen kost te veel beurten. Leg er meer tegelijk op.",
+     "Ook wat je níét op de weegschaal legt, vertelt je iets als hij in balans blijft.",
+     "Weeg drie tegen drie en laat er drie liggen. Dan weet je in welk groepje van drie hij zit. Doe daarna hetzelfde met één tegen één."
     ]
    },
    {
     "k": "doe",
-    "t": "Laat één iemand tien van die stappen zetten en omkijken. Dat is alles wat mensen hier hebben meegemaakt. Bedenk samen: wat zou de beer zeggen als hij ons nu zag?"
+    "t": "Maak een tijdlijn op de stoep. <b>Eén stap is duizend jaar</b>, en waar je staat is vandaag. Laat iemand één stap zetten: daar krijgt het dorp zijn naam. Nog negen: daar lopen de eerste mensen rond. Het ijs dat de heuvels maakte, ligt 140 stappen verder. Zie je dat punt liggen? Bedenk samen wat de beer zou zeggen als hij ons nu zag."
    }
   ],
   "uit": "In de voorlaatste ijstijd schoof landijs uit Scandinavië tot hier en duwde klei en zand op tot een stuwwal. De grote zwerfkeien in het dorp kwamen mee uit Noorwegen en Zweden. In de poten van de beer staan de drie gemeenten die in 2015 samen Berg en Dal werden.",
@@ -564,10 +588,12 @@ const STOPS=[
     "t": "Klopt het met de foto? Die was zwart-wit. <b>Welke kleur hebben de smalle strepen tussen de donkere stenen?</b> Blijf buiten het hek, er staat hier stroom op.",
     "o": [
      "Wit",
+     "Rood",
+     "Groen",
      "Geel",
-     "Groen"
+     "Blauw"
     ],
-    "a": 1,
+    "a": 3,
     "h": [
      "Kijk naar de horizontale banden in het metselwerk.",
      "De kleur van stro."
@@ -577,8 +603,9 @@ const STOPS=[
     "k": "licht",
     "t": "Laat alle negen lampen branden. Elke schakelaar bedient ook zijn buren: boven, onder, links en rechts.",
     "h": [
-     "Er is een oplossing met vier schakelaars.",
-     "Druk alleen op de vier hoeken, als je vanaf het begin start."
+     "Twee keer dezelfde schakelaar heft zichzelf op. De volgorde maakt niet uit.",
+     "Vanaf het begin zijn er vijf schakelaars nodig. De middelste hoort er niet bij.",
+     "Begin opnieuw en druk op de eerste twee van de bovenste rij, de laatste van de middelste rij en de eerste twee van de onderste rij."
     ]
    },
    {
@@ -639,7 +666,8 @@ const STOPS=[
     "k": "pijp",
     "t": "De beek is de weg kwijt. Tik op een stuk om het te draaien en breng het water van <b>linksboven</b> naar <b>rechtsonder</b>.",
     "h": [
-     "Donker is waar het water al komt. Werk stukje voor stukje verder vanaf linksboven.",
+     "Blauw is waar het water al komt. Werk stukje voor stukje verder vanaf linksboven.",
+     "Loop je vast? Dan moest een eerdere bocht de andere kant op.",
      "De beek maakt een grote slinger: eerst drie vakjes naar rechts, dan omlaag en terug naar links."
     ]
    }
@@ -677,16 +705,18 @@ const STOPS=[
    },
    {
     "k": "keus",
-    "t": "Achter de poort staan drie wachters. Eén heeft de sleutel. <b>Precies één van de drie spreekt de waarheid.</b><br><br>Arnt: “Ik heb de sleutel.”<br>Berend: “Arnt heeft hem niet.”<br>Coen: “Ik heb hem niet.”<br><br><b>Wie heeft de sleutel?</b>",
+    "t": "Achter de poort staan vier wachters. Eén heeft de sleutel. <b>Precies één van de vier spreekt de waarheid.</b><br><br>Arnt: “Berend heeft de sleutel.”<br>Berend: “Dirk heeft hem.”<br>Coen: “Ik heb hem niet.”<br>Dirk: “Ik ook niet.”<br><br><b>Wie heeft de sleutel?</b>",
     "o": [
      "Arnt",
      "Berend",
-     "Coen"
+     "Coen",
+     "Dirk"
     ],
     "a": 2,
     "h": [
-     "Neem aan dat Arnt hem heeft en tel wie er dan de waarheid spreekt. Doe dat ook voor de andere twee.",
-     "Bij Arnt en bij Berend kom je op twee ware uitspraken uit."
+     "Neem aan dat Arnt hem heeft en tel wie er dan de waarheid spreekt. Doe dat ook voor de andere drie.",
+     "Berend en Dirk spreken elkaar tegen. Eén van die twee heeft dus altijd gelijk.",
+     "Dan moeten Arnt en Coen allebei liegen."
     ]
    },
    {
@@ -717,7 +747,7 @@ const STOPS=[
    {
     "k": "keus",
     "real": 1,
-    "t": "Ga bij het spoor staan en open het kompas onderin. De ene kant op ligt Nijmegen, de andere kant op Kleef. <b>In welke richting vertrok de trein naar Kleef?</b> Blijf van de rails als er draisines rijden.",
+    "t": "Ga bij het spoor staan en open het kompas onder Kaart. De ene kant op ligt Nijmegen, de andere kant op Kleef. <b>In welke richting vertrok de trein naar Kleef?</b> Blijf van de rails als er draisines rijden.",
     "o": [
      "Noord",
      "Oost",
@@ -747,10 +777,11 @@ const STOPS=[
    },
    {
     "k": "trein",
-    "t": "Rangeren! Elke wagon moet via het zijspoor. Wat er het laatst op reed, gaat er het eerst weer af. Laat de trein vertrekken als <b>BOSBESSEN</b>.",
+    "t": "Rangeren! Er zijn twee zijsporen. Wat ergens het laatst op reed, gaat er het eerst weer af. Laat de trein vertrekken als <b>BOSBESSEN</b>.",
     "h": [
-     "De eerste letter die moet vertrekken is de B. Rijd wagons op het zijspoor tot de B achteraan staat.",
-     "Drie keer erop, drie keer eraf. Daarna weer drie keer erop."
+     "Kijk waar de O staat: helemaal achteraan. Na de eerste B moet dus alles eerst op een zijspoor.",
+     "Na de O vertrekken S, B, E, S, S, E en N. Een letter die eerder weg moet, mag nooit vastzitten achter een letter die later weg moet.",
+     "Begin opnieuw. De eerste stappen: spoor 1, spoor 1, vertrek van 1, spoor 1, spoor 1, spoor 1, spoor 2, spoor 2."
     ]
    }
   ],
@@ -774,31 +805,39 @@ const STOPS=[
   ],
   "s": [
    {
-    "k": "keus",
+    "k": "vink",
     "real": 1,
-    "t": "Gevonden? Op de foto ontbreekt een stuk. <b>Wat zit er bovenop het schild?</b>",
+    "t": "Gevonden? Op de foto zag je maar een stukje. Bekijk nu de hele steen en de gevel eromheen. <b>Vink alles aan wat klopt.</b>",
     "o": [
-     "Een kroon",
-     "Een helm",
-     "Een haan"
+     "Twee leeuwen houden het schild vast",
+     "Er zit een kroon boven het schild",
+     "Vlak boven de steen is een balkon",
+     "Het schild is rood geverfd",
+     "De deur eronder heeft een boog"
     ],
-    "a": 0,
+    "a": [
+     1,
+     2,
+     4
+    ],
     "h": [
-     "Kijk recht boven de golvende band.",
-     "Koningen hebben er ook één."
+     "Kijk van de deur langzaam omhoog.",
+     "Er kloppen precies drie dingen."
     ]
    },
    {
     "k": "rij",
-    "t": "Vier ridders staan naast elkaar voor een portret. Zet ze in de goede volgorde, van links naar rechts.",
+    "t": "Vijf ridders staan naast elkaar voor een portret. Zet ze in de goede volgorde, van links naar rechts.",
     "r": [
      "Zeger staat niet aan een uiteinde.",
      "Arnold staat ergens links van Zeger.",
-     "Roelof staat direct naast Arnold, maar niet naast Zeger."
+     "Roelof staat direct naast Arnold, maar niet naast Zeger.",
+     "Tussen Dirk en Zeger staat precies één ridder."
     ],
     "o": [
      "Arnold",
      "Dirk",
+     "Jan",
      "Roelof",
      "Zeger"
     ],
@@ -806,11 +845,13 @@ const STOPS=[
      "Roelof",
      "Arnold",
      "Zeger",
+     "Jan",
      "Dirk"
     ],
     "h": [
-     "Zeger staat op plek 2 of 3. Probeer eerst plek 2 en kijk of Roelof dan nog past.",
-     "Zeger staat op plek 3, Dirk staat rechts van hem."
+     "Links van Zeger moeten Arnold én Roelof passen, en Roelof mag niet naast Zeger.",
+     "Staat Zeger op plek 4, dan komt Dirk op plek 2. Passen Arnold en Roelof dan nog naast elkaar?",
+     "Zeger staat in het midden."
     ]
    },
    {
@@ -855,9 +896,10 @@ const BRONNEN=[
  "Omslag en scènes: gemaakt met AI. Dit is een fantasielandschap, geen echte plek. Oude beelden via Wikimedia Commons, bewerkt tot zwart-witte uitsneden. Tekening uit 1570 (Thomas Witteroos), Gelders Archief, CC0. Station rond 1900, Het Utrechts Archief, publiek domein. Het Groeske: Sneeuwvlakte, CC BY-SA 4.0. Trafohuisje, wapen en marskramer: Havang(nl), CC0.",
  "Verzonnen: de pratende beek, alle berichten uit het verleden, het wachtwoord, de wachters, de ridders naast Zeger en het rekensommetje van de bezembinder. Mientje, Cor Arens, Gerrit Saedt en Zeger hebben echt bestaan of staan zo in de canon, maar hun woorden zijn bedacht. Wat onder “Echt gebeurd” staat, komt uit de bronnen."
 ];
+
 // ---------- STAAT ----------
 const KEY='gronspech-1',$=s=>document.querySelector(s),app=$('#app');
-const LEEG=()=>({naam:'',i:-1,fase:'start',stap:0,hint:{},hulp:0,tHint:0,log:[],gezien:0,gestuurd:{},begin:0,einde:0,legT:0,fotos:[],jacht:{},over:0,kaart:0,geluid:1,meters:0,start:null,wacht:0});
+const LEEG=()=>({naam:'',i:-1,fase:'start',stap:0,hint:{},hulp:0,tHint:0,log:[],gezien:0,gestuurd:{},begin:0,einde:0,legT:0,fotos:[],jacht:{},over:0,kaart:0,geluid:1,meters:0,start:null,wacht:0,straf:{}});
 let S=LEEG();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 let tab='pad',pos=null,kop=null,gpsFout=false,watch=null,tmp={},stilT=0,stilPos=null,laatste=null,dichtst=1e9;
 function bewaar(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(S.fotos.length){S.fotos.shift();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}}
@@ -990,7 +1032,7 @@ function gpsTekst(){return gpsFout?'Geen locatie gevonden. Je kunt gewoon verder
 // ---------- TOCHT ----------
 function tPad(m){({intro:pIntro,leg:pLeg,stop:pStop,vondst:pVondst,eind:pEind,klaar:pKlaar})[S.fase](m)}
 function voortHtml(){const n=k=>k<S.i||(k==S.i&&S.fase=='vondst');return `<div class="voort" role="img" aria-label="${Math.max(0,S.i)} van 8 gevonden">${STOPS.map((s,k)=>`<span class="${n(k)?'ja':k==S.i?'nu':''}">${n(k)?s.l:''}</span>`).join('')}</div>`}
-function pIntro(m){kijk('pad',.3);S.gezien=S.log.length;m.innerHTML=`<div class="vel" style="--h:26svh">${S.log.map(berHtml).join('')}<div class="kader"><h3>Waar beginnen jullie?</h3><p>Ga op je startplek staan. Daar eindigt de tocht ook. De plek blijft op je eigen telefoon.</p><button class="hoofd" id="v">Start nu</button></div></div>`;$('#v').onclick=()=>{audio();S.start=pos&&!gpsFout&&pos.acc<60?pos.p:null;S.wacht=S.start?0:1;opPadGaan()}}
+function pIntro(m){kijk('pad',.3);S.gezien=S.log.length;m.innerHTML=`<div class="vel" style="--h:26svh">${S.log.map(berHtml).join('')}<div class="kader"><h3>Waar beginnen jullie?</h3><p>Ga op je startplek staan. Daar eindigt de tocht ook. De plek blijft op je eigen telefoon.</p>${glansHtml(3)}<p>Elke herinnering kan drie keer glinsteren. Fouten en hints kosten glans, dus overleg eerst.</p><button class="hoofd" id="v">Start nu</button></div></div>`;$('#v').onclick=()=>{audio();S.start=pos&&!gpsFout&&pos.acc<60?pos.p:null;S.wacht=S.start?0:1;opPadGaan()}}
 function pLeg(m){const L=LEGS[S.i],K0=()=>Math.round(koers(VAN(S.i),doel(S.i)))+'°',kp=L.m=='pijl'||L.m=='graden';kijk(S.i<8?STOPS[S.i].id:'pad',.42,S.i<8?.62:1);
  let h=voortHtml()+(kp?roos(L.m=='pijl'):'')+`<div class="vel" style="--h:${kp?'0px':'25svh'}">`;
  if(L.m=='pijl')h+=`<div class="afstand" id="afst"></div>`;
@@ -1012,19 +1054,28 @@ function pStop(m){const T=STOPS[S.i],s=T.s[S.stap],id=T.id+S.stap,n=S.hint[id]||
  W[s.k]($('#w'),s);
  let z='';if(s.h){for(let k=0;k<Math.min(n,s.h.length);k++)z+=`<div class="hint"><b>Hint ${k+1}</b><p>${s.h[k]}</p></div>`;z+=`<div class="rij">${n<s.h.length?`<button id="hi">${n?'Nog een hint':'Hint'}</button>`:'<button id="sk">Overslaan</button>'}${s.real?'<button id="weg">Staat er niet meer</button>':''}</div>`}
  else z='<button class="stil" id="sk">Deze slaan we over</button>';$('#hz').innerHTML=z;
- if($('#hi'))$('#hi').onclick=()=>{S.hint[id]=n+1;S.tHint++;const y=scrollY;bewaar();const t=tmp;teken2(t);scrollTo(0,y)};if($('#sk'))$('#sk').onclick=()=>stapKlaar(false);if($('#weg'))$('#weg').onclick=()=>stapKlaar(false)}
+ if($('#hi'))$('#hi').onclick=()=>{S.hint[id]=n+1;S.tHint++;straf(1);const y=scrollY;bewaar();const t=tmp;teken2(t);scrollTo(0,y)};if($('#sk'))$('#sk').onclick=()=>{straf(3);stapKlaar(false)};if($('#weg'))$('#weg').onclick=()=>stapKlaar(false)}
 function teken2(t){tmp=t;teken()}
-const mis=t=>{const f=$('#f');if(f){f.textContent=t||'Nog niet goed. Kijk nog eens.'}toon(196,0,.35)};
+const straf=n=>{if(S.fase=='stop'){S.straf[S.i]=(S.straf[S.i]||0)+n;bewaar()}},glans=i=>{const x=S.straf[i]||0;return x<1?3:x<3?2:1},glansTot=()=>STOPS.reduce((a,_,i)=>a+glans(i),0);
+const glansHtml=n=>`<div class="glans" role="img" aria-label="${n} van de 3 glinsters">${[0,1,2].map(k=>`<svg viewBox="0 0 40 40" class="${k<n?'ja':''}"><path d="M20 2c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18C14 18 18 14 20 2z"/></svg>`).join('')}</div>`;
+const mis=(t,gratis)=>{if(!gratis)straf(1);const f=$('#f');if(f){f.textContent=t||'Nog niet goed. Kijk nog eens.'}toon(196,0,.35)};
 // ---------- PUZZELS ----------
 const W={
  keus(w,s){tmp.weg=tmp.weg||[];w.innerHTML=`<div class="opties">${s.o.map((o,k)=>`<button data-o="${k}" class="${tmp.weg.includes(k)?'weg':''}">${o}</button>`).join('')}</div>`;w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;if(k==s.a)stapKlaar();else{tmp.weg.push(k);b.classList.add('weg');mis()}})},
  tekst(w,s){w.innerHTML=`<form><label for="ant">Jullie antwoord</label><input type="text" id="ant" autocomplete="off" autocapitalize="off" ${s.num?'inputmode="numeric"':''}><button class="hoofd">Controleer</button></form>`;w.querySelector('form').onsubmit=e=>{e.preventDefault();const v=norm($('#ant').value);if(!v)return;s.a.some(a=>norm(a)==v)?stapKlaar():mis()}},
+ vink(w,s){tmp.v=tmp.v||[];w.innerHTML=`<div class="opties vink">${s.o.map((o,k)=>`<button data-o="${k}" aria-pressed="${tmp.v.includes(k)}"><i></i>${o}</button>`).join('')}</div><button class="hoofd" id="ok">Controleer</button>`;w.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const k=+b.dataset.o;tmp.v=tmp.v.includes(k)?tmp.v.filter(x=>x!=k):[...tmp.v,k];b.setAttribute('aria-pressed',tmp.v.includes(k));$('#f').textContent=''});$('#ok').onclick=()=>[...tmp.v].sort().join()==s.a.join()?stapKlaar():tmp.v.length?mis('Er staat iets te veel of te weinig aan. Kijk nog eens goed.'):mis('Tik eerst aan wat er klopt.',1)},
+ kei(w){ // de weegschaal kiest altijd de lastigste uitkomst, dus gokken helpt niet
+  const nw=()=>{tmp.k={c:[...Array(9).keys()],p:Array(9).fill(0),n:0,uit:0,log:[],kies:0}};if(!tmp.k)nw();const z=tmp.k,steen=(k,x)=>`<button class="kei" data-k="${k}" aria-label="Kei ${k+1}, ${['ligt op de grond','ligt links','ligt rechts'][x]}"><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M6 34C2 22 12 8 26 5c14-3 28 6 30 20 1 12-8 18-24 19C18 45 9 43 6 34z" fill="#8FA3A8"/><path d="M10 28C10 17 19 9 29 9c10 0 18 6 20 14-8-6-28-9-39 5z" fill="#C3D0D2"/></svg><b>${k+1}</b></button>`;
+  const zet=()=>{const op=x=>z.p.map((q,k)=>q==x?steen(k,x):'').join(''),h=z.uit==1?-7:z.uit==2?7:0;w.innerHTML=`<div class="schaal"><div class="arm" style="transform:rotate(${h}deg)"></div><div class="voet"></div><div class="bak" style="transform:translateY(${-h*2}px)"><span>${op(1)}</span></div><div class="bak" style="transform:translateY(${h*2}px)"><span>${op(2)}</span></div></div><div class="grond">${op(0)||'&nbsp;'}</div>${z.log.map(l=>`<small>${l}</small>`).join('')}<small>${z.kies?'Tik de zwaarste kei aan.':'Tik op een kei: eerst gaat hij naar links, dan naar rechts, dan weer op de grond.'}</small><div class="rij">${z.n<2?`<button id="weeg">Weeg (nog ${2-z.n} keer)</button>`:''}<button id="kies" ${z.kies?'disabled':''}>Ik weet het</button></div><button class="stil" id="nw">Opnieuw beginnen</button>`;
+   w.querySelectorAll('.kei').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(z.kies){if(z.c.length==1&&z.c[0]==k)stapKlaar();else{const a=z.c.find(x=>x!=k);nw();W.kei(w);mis(z.c.length>1?`Dat kon je nog niet zeker weten: het was kei ${a+1}. De keien zijn weer gehusseld.`:'Die is het niet. De keien zijn weer gehusseld.')}return}z.uit=0;$('#f').textContent='';z.p[k]=(z.p[k]+1)%3;toon(180+k*12,0,.12,.12);zet()});
+   if($('#weeg'))$('#weeg').onclick=()=>{const L=[0,1,2].map(x=>z.p.map((q,k)=>q==x?k:-1).filter(k=>k>=0));if(!L[1].length||L[1].length!=L[2].length){mis('Leg links en rechts evenveel keien, anders zegt het niets.',1);return}const g=L.map(l=>l.filter(k=>z.c.includes(k)));let b=0;[1,2].forEach(x=>{if(g[x].length>g[b].length)b=x});z.c=g[b];z.uit=b;z.n++;const nr=l=>l.map(k=>k+1).join(', ');z.log.push(`Weging ${z.n}: ${nr(L[1])} tegen ${nr(L[2])}. ${b==1?'<b>Links is zwaarder.</b>':b==2?'<b>Rechts is zwaarder.</b>':'<b>In balans.</b>'}`);if(z.n==2)z.kies=1;$('#f').textContent='';toon(b?150:300,0,.4,.2);zet()};
+   $('#kies').onclick=()=>{z.kies=1;zet()};$('#nw').onclick=()=>{nw();$('#f').textContent='';W.kei(w)}};zet()},
  doe(w){w.innerHTML='<button class="hoofd">Gedaan</button>';w.firstChild.onclick=()=>stapKlaar()},
  cam(w,s){w.innerHTML=camKnop(s.cap)+'<button class="hoofd">Verder</button>';bindCam(w);w.querySelector('.hoofd').onclick=()=>stapKlaar()},
  tijd(w,s){w.innerHTML=`<div class="afstand" id="tel">${s.sec}</div><button class="hoofd">Start</button>`;const b=w.querySelector('button');b.onclick=()=>{audio();b.disabled=true;const e=Date.now()+s.sec*1000,t=setInterval(()=>{const el=$('#tel');if(!el)return clearInterval(t);const r=Math.max(0,Math.ceil((e-Date.now())/1000));el.textContent=r;if(!r){clearInterval(t);klok(330);b.disabled=false;b.textContent='Verder';b.onclick=()=>stapKlaar()}},200)}},
- bel(w){const g=[64,46,88,56],f=[392,587,262,494];tmp.r=[];w.innerHTML=`<div class="klokken"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="br"><stop offset="0" stop-color="#FFE29A"/><stop offset=".4" stop-color="#DE9A33"/><stop offset="1" stop-color="#7C4710"/></linearGradient></defs></svg>${g.map((q,k)=>`<button data-k="${k}" aria-label="Klok ${k+1}"><svg width="${q}" height="${q*1.3}" viewBox="0 0 80 104" aria-hidden="true"><path d="M36 0h8v16h-8z" fill="#5A3414"/><circle cx="40" cy="90" r="9" fill="#5A3414"/><path d="M40 12c-20 0-24 20-25 42-1 18-6 22-11 30h72c-5-8-10-12-11-30-1-22-5-42-25-42" fill="url(#br)"/><path d="M9 76h62M16 48h48" stroke="#7C4710" stroke-width="3" opacity=".6"/><path d="M24 26c-4 10-4 26-7 42" stroke="#FFF6DA" stroke-width="5" opacity=".7" fill="none" stroke-linecap="round"/></svg><b>${k+1}</b></button>`).join('')}</div>`;
-  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{audio();const k=+b.dataset.k;klok(f[k]);b.classList.add('aan');$('#f').textContent='';tmp.r.push(k+1);if(tmp.r.length==4){const goed=tmp.r.join('')=='2413';setTimeout(()=>{if(goed)stapKlaar();else{tmp.r=[];w.querySelectorAll('button').forEach(x=>x.classList.remove('aan'));mis('Dat was de volgorde niet. Lees de regels nog eens.')}},700)}})},
- licht(w){const beg=[0,1,0,1,1,1,0,1,0];tmp.g=tmp.g||[...beg];const zet=()=>{w.innerHTML=`<div class="lamp">${tmp.g.map((a,k)=>`<button data-k="${k}" class="${a?'aan':''}" aria-label="Lamp ${k+1} ${a?'aan':'uit'}"><svg viewBox="0 0 60 78" aria-hidden="true"><path d="M21 52h18v14l-5 7h-8l-5-7z" fill="#9FB1B7"/><path d="M21 57h18M21 62h18" stroke="#5E737B" stroke-width="2.4"/><path d="M30 4a24 24 0 0 1 12 44v5H18v-5A24 24 0 0 1 30 4z" class="gl"/><path d="M23 50l-3-20 6 6 4-9 4 9 6-6-3 20" fill="none" class="dr"/><path d="M14 26c1-8 6-13 12-15" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg></button>`).join('')}</div><button class="stil" id="op">Opnieuw beginnen</button>`;$('#op').onclick=()=>{tmp.g=[...beg];zet()};
+ bel(w){const g=[62,54,92,48,74,42],f=[392,440,262,494,330,587];tmp.r=[];w.innerHTML=`<div class="klokken"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="br"><stop offset="0" stop-color="#FFE29A"/><stop offset=".4" stop-color="#DE9A33"/><stop offset="1" stop-color="#7C4710"/></linearGradient></defs></svg>${g.map((q,k)=>`<button data-k="${k}" aria-label="Klok ${k+1}"><svg width="${q}" height="${q*1.3}" viewBox="0 0 80 104" aria-hidden="true"><path d="M36 0h8v16h-8z" fill="#5A3414"/><circle cx="40" cy="90" r="9" fill="#5A3414"/><path d="M40 12c-20 0-24 20-25 42-1 18-6 22-11 30h72c-5-8-10-12-11-30-1-22-5-42-25-42" fill="url(#br)"/><path d="M9 76h62M16 48h48" stroke="#7C4710" stroke-width="3" opacity=".6"/><path d="M24 26c-4 10-4 26-7 42" stroke="#FFF6DA" stroke-width="5" opacity=".7" fill="none" stroke-linecap="round"/></svg><b>${k+1}</b></button>`).join('')}</div>`;
+  w.querySelectorAll('button').forEach(b=>b.onclick=()=>{audio();const k=+b.dataset.k;klok(f[k]);if(tmp.r.length>5||tmp.r.includes(k+1))return;b.classList.add('aan');$('#f').textContent='';tmp.r.push(k+1);if(tmp.r.length==6){const goed=tmp.r.join('')=='624153';setTimeout(()=>{if(goed)stapKlaar();else{tmp.r=[];w.querySelectorAll('button').forEach(x=>x.classList.remove('aan'));mis('Dat was de volgorde niet. Lees de regels nog eens.')}},700)}})},
+ licht(w){const beg=[1,1,1,1,0,0,1,1,1];tmp.g=tmp.g||[...beg];const zet=()=>{w.innerHTML=`<div class="lamp">${tmp.g.map((a,k)=>`<button data-k="${k}" class="${a?'aan':''}" aria-label="Lamp ${k+1} ${a?'aan':'uit'}"><svg viewBox="0 0 60 78" aria-hidden="true"><path d="M21 52h18v14l-5 7h-8l-5-7z" fill="#9FB1B7"/><path d="M21 57h18M21 62h18" stroke="#5E737B" stroke-width="2.4"/><path d="M30 4a24 24 0 0 1 12 44v5H18v-5A24 24 0 0 1 30 4z" class="gl"/><path d="M23 50l-3-20 6 6 4-9 4 9 6-6-3 20" fill="none" class="dr"/><path d="M14 26c1-8 6-13 12-15" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></svg></button>`).join('')}</div><button class="stil" id="op">Opnieuw beginnen</button>`;$('#op').onclick=()=>{tmp.g=[...beg];zet()};
   w.querySelectorAll('.lamp button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,r=k/3|0,c=k%3;[[r,c],[r-1,c],[r+1,c],[r,c-1],[r,c+1]].forEach(([a,d])=>{if(a>=0&&a<3&&d>=0&&d<3)tmp.g[a*3+d]^=1});toon(440+k*40,0,.12,.08);zet();if(tmp.g.every(x=>x))setTimeout(stapKlaar,600)})};zet()},
  pijp(w){ // N1 O2 Z4 W8
   const pad=[[0,0],[0,1],[0,2],[1,2],[1,1],[1,0],[2,0],[3,0],[3,1],[2,1],[2,2],[2,3],[1,3],[0,3],[0,4],[1,4],[2,4],[3,4],[3,3],[3,2],[4,2],[4,3],[4,4]],ri=(a,b)=>b[0]<a[0]?1:b[1]>a[1]?2:b[0]>a[0]?4:8,op=d=>({1:4,4:1,2:8,8:2})[d];
@@ -1032,10 +1083,11 @@ const W={
   const nat=()=>{const z=new Set();let c=0,van=8;while(1){const v=tmp.p[c];if(!(v&van)||z.has(c))break;z.add(c);const u=v&~van;if(c==24&&u==2)return[z,1];const r=c/5|0,k=c%5;if(u==1&&r)c-=5;else if(u==4&&r<4)c+=5;else if(u==2&&k<4)c++;else if(u==8&&k)c--;else break;van=op(u)}return[z,0]};
   const zet=()=>{const[z,k]=nat();w.innerHTML=`<small>Het water komt hier van links binnen ↓</small><div class="pijp">${tmp.p.map((v,i)=>{const p={1:'M25 25V0',2:'M25 25H50',4:'M25 25V50',8:'M25 25H0'},d={3:'M25 0V12Q25 25 38 25H50',6:'M25 50V38Q25 25 38 25H50',12:'M25 50V38Q25 25 12 25H0',9:'M25 0V12Q25 25 12 25H0'}[v]||[1,2,4,8].filter(b=>v&b).map(b=>p[b]).join('');return`<button data-k="${i}" aria-label="Stuk ${i+1}${z.has(i)?', water':''}"><svg viewBox="0 0 50 50"><path d="${d}" stroke="#8A6A3C" stroke-width="23" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="${z.has(i)?'#1FB3C0':'#C9AE7C'}" stroke-width="15" fill="none" stroke-linejoin="round"/>${z.has(i)?`<path d="${d}" stroke="#BDF1F2" stroke-width="2.500" stroke-dasharray="9 13" fill="none"/>`:''}</svg></button>`}).join('')}</div><small style="text-align:right">en moet hier naar rechts eruit ↑</small>`;
    w.querySelectorAll('.pijp button').forEach(b=>b.onclick=()=>{const i=+b.dataset.k;tmp.p[i]=((tmp.p[i]<<1)|(tmp.p[i]>>3))&15;toon(300+Math.random()*60,0,.1,.07);zet();if(nat()[1])setTimeout(()=>{if(tmp.p)stapKlaar()},700)})};zet()},
- trein(w){const doel='BOSBESSEN',nw=()=>{tmp.i=[...'SOBSEBESN'];tmp.s=[];tmp.u=''};if(!tmp.i)nw();const wg=l=>l.map(x=>`<span class="wagon">${x}</span>`).join('');
-  const zet=()=>{w.innerHTML=`<small>Wachtende wagons (de linker gaat eerst)</small><div class="spoor">${wg(tmp.i)}</div><small>Zijspoor (de rechter gaat er eerst af)</small><div class="spoor">${wg(tmp.s)}</div><small>Vertrekkende trein</small><div class="spoor trein"><svg class="loc" viewBox="0 0 64 46" aria-hidden="true"><path d="M4 8h20v26H4z" fill="#1F6B4F"/><path d="M8 12h11v9H8z" fill="#FFE48F"/><path d="M2 5h25v4H2z" fill="#0B3237"/><path d="M24 17h30a5 5 0 0 1 5 5v12H24z" fill="#2F8F69"/><path d="M45 5h8v12h-8z" fill="#0B3237"/><path d="M43 3h12v4H43z" fill="#E0A63A"/><path d="M4 33h58v4H4z" fill="#D93F2B"/><circle cx="14" cy="38" r="7" fill="#0B3237"/><circle cx="33" cy="39" r="6" fill="#0B3237"/><circle cx="50" cy="39" r="6" fill="#0B3237"/><circle cx="14" cy="38" r="2.500" fill="#E0A63A"/></svg>${wg([...tmp.u])}</div><div class="rij"><button id="op" ${tmp.i.length?'':'disabled'}>Zijspoor op</button><button id="af" ${tmp.s.length?'':'disabled'}>Laat vertrekken</button></div><button class="stil" id="nw">Opnieuw beginnen</button>`;
-   $('#op').onclick=()=>{tmp.s.push(tmp.i.shift());toon(220,0,.1,.1);zet()};$('#af').onclick=()=>{const x=tmp.s[tmp.s.length-1];if(doel[tmp.u.length]!=x){mis(`De ${x} is nog niet aan de beurt.`);return}$('#f').textContent='';tmp.u+=tmp.s.pop();toon(330,0,.15,.1);zet();if(tmp.u==doel)setTimeout(stapKlaar,600)};$('#nw').onclick=()=>{nw();zet()}};zet()},
- rij(w,s){rijTik(w,s.o,s.o,4,r=>r.join()==s.a.join()?stapKlaar():mis('Die volgorde klopt niet met de regels.'))}
+ trein(w){const doel='BOSBESSEN',nw=()=>{tmp.t=[{i:'SBEBSNESO',a:'',b:'',u:''}]};if(!tmp.t)nw();const wg=l=>[...l].map(x=>`<span class="wagon">${x}</span>`).join('');
+  const zet=()=>{const z=tmp.t[tmp.t.length-1],stap=n=>{$('#f').textContent='';tmp.t.push({...z,...n});zet();if(tmp.t[tmp.t.length-1].u==doel)setTimeout(stapKlaar,600)},weg=q=>{const x=z[q].slice(-1);if(doel[z.u.length]!=x){mis(`De ${x} is nog niet aan de beurt.`,1);return}toon(330,0,.15,.1);stap({[q]:z[q].slice(0,-1),u:z.u+x})},op=q=>{toon(220,0,.1,.1);stap({[q]:z[q]+z.i[0],i:z.i.slice(1)})};
+   w.innerHTML=`<small>Wachtende wagons (de linker gaat eerst)</small><div class="spoor">${wg(z.i)}</div>${['a','b'].map((q,k)=>`<small>Spoor ${k+1} (de rechter gaat er eerst af)</small><div class="spoor">${wg(z[q])}</div><div class="rij"><button id="op${k+1}" ${z.i?'':'disabled'}>Hierheen</button><button id="af${k+1}" ${z[q]?'':'disabled'}>Vertrek</button></div>`).join('')}<small>Vertrekkende trein</small><div class="spoor trein"><svg class="loc" viewBox="0 0 64 46" aria-hidden="true"><path d="M4 8h20v26H4z" fill="#1F6B4F"/><path d="M8 12h11v9H8z" fill="#FFE48F"/><path d="M2 5h25v4H2z" fill="#0B3237"/><path d="M24 17h30a5 5 0 0 1 5 5v12H24z" fill="#2F8F69"/><path d="M45 5h8v12h-8z" fill="#0B3237"/><path d="M43 3h12v4H43z" fill="#E0A63A"/><path d="M4 33h58v4H4z" fill="#D93F2B"/><circle cx="14" cy="38" r="7" fill="#0B3237"/><circle cx="33" cy="39" r="6" fill="#0B3237"/><circle cx="50" cy="39" r="6" fill="#0B3237"/><circle cx="14" cy="38" r="2.500" fill="#E0A63A"/></svg>${wg(z.u)}</div><div class="rij"><button id="te" ${tmp.t.length>1?'':'disabled'}>Eén terug</button><button id="nw">Opnieuw</button></div>`;
+   $('#op1').onclick=()=>op('a');$('#op2').onclick=()=>op('b');$('#af1').onclick=()=>weg('a');$('#af2').onclick=()=>weg('b');$('#te').onclick=()=>{tmp.t.pop();$('#f').textContent='';zet()};$('#nw').onclick=()=>{nw();$('#f').textContent='';zet()}};zet()},
+ rij(w,s){rijTik(w,s.o,s.o,s.o.length,r=>r.join()==s.a.join()?stapKlaar():mis('Die volgorde klopt niet met de regels.'))}
 };
 function rijTik(w,namen,labels,n,klaar){tmp.r=tmp.r||[];const zet=()=>{w.innerHTML=`<div class="vakken">${Array.from({length:n},(_,k)=>`<button class="vak ${tmp.r[k]!=null?'vol':''}" data-v="${k}"><i>${k+1}</i>${tmp.r[k]!=null?labels[namen.indexOf(tmp.r[k])]:''}</button>`).join('')}</div><div class="rij">${namen.map((x,k)=>tmp.r.includes(x)?'':`<button data-n="${k}">${labels[k]}</button>`).join('')}</div>`;
  w.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{tmp.r.push(namen[+b.dataset.n]);zet();if(tmp.r.length==n)klaar(tmp.r)});w.querySelectorAll('.vak').forEach(b=>b.onclick=()=>{tmp.r.splice(+b.dataset.v,1);$('#f').textContent='';zet()})};zet()}
@@ -1043,16 +1095,21 @@ function rijTik(w,namen,labels,n,klaar){tmp.r=tmp.r||[];const zet=()=>{w.innerHT
 
 function pVondst(m){const T=STOPS[S.i];kijk(T.id,1,.7);const g=Math.min(280,innerWidth*.72);
  if(!S.gestuurd['open'+S.i]){m.innerHTML=`<div class="toneel"><h2>Een herinnering</h2><button id="orb" aria-label="Open de druppel">${druppel(T.id,g)}<em></em><em></em></button><p>Tik op de druppel</p></div>`;$('#orb').onclick=()=>{audio();const o=$('#orb');if(o.className)return;o.className='open';[392,523,659,784,1047,1319].forEach((f,i)=>toon(f,i*.09,1.1,.12));try{navigator.vibrate&&navigator.vibrate([30,40,120])}catch(e){}S.gestuurd['open'+S.i]=1;bewaar();setTimeout(teken,matchMedia('(prefers-reduced-motion:reduce)').matches?0:900)};return}
- m.innerHTML=`<div class="vondst">${druppel(T.id,Math.min(190,innerWidth*.48),T.l)}</div><div class="vel" style="--h:0px"><h2>${T.naam}</h2><p class="jr">${T.jaar}</p>${T.beeld?beeld(T.beeld,'Historisch beeld'):''}<h3>Echt gebeurd</h3><p class="lees">${T.uit}</p><button class="hoofd" id="v">${S.i<7?'Verder lopen':'Terug naar het begin'}</button></div>`;$('#v').onclick=()=>{audio();opPadGaan()}}
-function pEind(m){kijk('groeske',.36);m.innerHTML=`${voortHtml()}<div class="vel" style="--h:18svh"><h2>Van toen naar nu</h2><p>“Water stroomt één kant op”, zegt de beek. “Leg mijn herinneringen op volgorde. <b>De oudste eerst.</b> Dan zie je wat er overblijft.”</p><div id="w"></div><p class="fout" id="f" role="status"></p><div id="hz"></div></div>`;
+ m.innerHTML=`<div class="vondst">${druppel(T.id,Math.min(190,innerWidth*.48),T.l)}</div><div class="vel" style="--h:0px"><h2>${T.naam}</h2><p class="jr">${T.jaar}</p>${glansHtml(glans(S.i))}${T.beeld?beeld(T.beeld,'Historisch beeld'):''}<h3>Echt gebeurd</h3><p class="lees">${T.uit}</p><button class="hoofd" id="v">${S.i<7?'Verder lopen':'Terug naar het begin'}</button></div>`;$('#v').onclick=()=>{audio();opPadGaan()}}
+const STEM=[['Ik moest opschrijven hoe het hier heet.','Een schrijver'],['Mijn vingers hebben nog steeds een kleurtje.','Lies'],['Iedereen zat naar het plafond te kijken.','Cor Arens'],['Zonder hout was er geen brood.','Mientje Voermans, 14'],['Er vloog iets op mij af, en toen: tok.','Zeger van Groesbeek']],GEZ=['De koster','Mientje Voermans, 14','Een kruier','Zeger van Groesbeek','Cor Arens','De poortwachter','Een schrijver','Lies'];
+function pStem(m){kijk('groeske',.36);tmp.s=tmp.s||Array(5).fill(null);if(tmp.nu==null)tmp.nu=0;const n=S.hint.stem||0;
+ m.innerHTML=`${voortHtml()}<div class="vel" style="--h:18svh"><h2>Wie zei dat?</h2><p>Jullie stemmen zijn door elkaar gestroomd, zegt de beek. Van wie waren deze? Tik een zin aan en daarna een gezicht.</p><div class="stem">${STEM.map((q,k)=>`<button data-q="${k}" aria-pressed="${k==tmp.nu}">${tmp.s[k]?gez(tmp.s[k]):'<i>?</i>'}<span>“${q[0]}”</span></button>`).join('')}</div><div class="gezichten">${GEZ.map((g,k)=>`<button data-g="${k}" class="${tmp.s.includes(g)?'weg':''}">${gez(g)}<span>${g.split(',')[0].replace(' van Groesbeek','').replace(' Voermans','')}</span></button>`).join('')}</div><button class="hoofd" id="ok" ${tmp.s.includes(null)?'disabled':''}>Controleer</button><p class="fout" id="f" role="status"></p>${n?'<div class="hint"><b>Hint</b><p>Alles staat nog onder Berichten. Drie gezichten horen nergens bij.</p></div>':'<button id="hi">Hint</button>'}<button class="stil" id="sk">Deze slaan we over</button></div>`;
+ const op=()=>{const y=scrollY;teken2(tmp);scrollTo(0,y)};m.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{tmp.nu=+b.dataset.q;op()});m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=GEZ[b.dataset.g],a=tmp.s.indexOf(g);if(a>=0)tmp.s[a]=null;tmp.s[tmp.nu]=g;toon(500,0,.12,.1);const v=tmp.s.indexOf(null);if(v>=0)tmp.nu=v;op()});
+ const door=()=>{S.stap=1;tmp={};bewaar();teken()};$('#ok').onclick=()=>{const g=tmp.s.filter((x,k)=>x==STEM[k][1]).length;if(g==5){juich();door()}else mis(g==1?'Er is er één goed.':`Er zijn er ${g} goed.`)};$('#sk').onclick=door;if($('#hi'))$('#hi').onclick=()=>{S.hint.stem=1;S.tHint++;op()}}
+function pEind(m){if(!S.stap)return pStem(m);kijk('groeske',.36);m.innerHTML=`${voortHtml()}<div class="vel" style="--h:18svh"><h2>Van toen naar nu</h2><p>“Water stroomt één kant op”, zegt de beek. “Leg mijn herinneringen op volgorde. <b>De oudste eerst.</b> Dan zie je wat er overblijft.” De jaartallen zijn in het water vervaagd, maar de verhalen onder Gevonden vertellen genoeg.</p><div id="w"></div><p class="fout" id="f" role="status"></p><div id="hz"></div></div>`;
  rijTik($('#w'),STOPS.map(s=>s.id),STOPS.map(s=>`<b>${s.l}</b> ${s.naam}`),8,r=>r.map(x=>STOPS.find(s=>s.id==x).l).join('').toLowerCase()==EIND?einde():mis('Er klopt iets niet. Tik een regel aan om hem eruit te halen.'));
- const n=S.hint.eind||0;$('#hz').innerHTML=(n>0?'<div class="hint"><b>Hint 1</b><p>Onder Gevonden staan alle verhalen, met jaartallen.</p></div>':'')+(n>1?`<div class="hint"><b>Hint 2</b><p>${ORDER.map(s=>s.naam.toLowerCase()).join(', ')}.</p></div>`:'')+(n<2?'<button id="hi">Hint</button>':'');if($('#hi'))$('#hi').onclick=()=>{S.hint.eind=n+1;S.tHint++;teken2(tmp)}}
+ const n=S.hint.eind||0;$('#hz').innerHTML=(n>0?'<div class="hint"><b>Hint 1</b><p>Lees de verhalen onder Gevonden nog eens. In bijna elk verhaal staat een jaartal.</p></div>':'')+(n>1?`<div class="hint"><b>Hint 2</b><p>${ORDER.map(s=>s.naam.toLowerCase()).join(', ')}.</p></div>`:'')+(n<2?'<button id="hi">Hint</button>':'');if($('#hi'))$('#hi').onclick=()=>{S.hint.eind=n+1;S.tHint++;teken2(tmp)}}
 function pKlaar(m){kijk('start');const min=Math.round((S.einde-S.begin)/6e4);m.innerHTML=`<div class="omslag"><h1>Verhalen</h1></div><div class="vel" style="--h:44svh"><p class="intro">Bezems slijten en kastelen vallen om. Verhalen blijven, zolang iemand ze doorgeeft. Dat zijn jullie nu, ${esc(S.naam)}.</p><p>Er is nog plaats voor één herinnering. Vertel elkaar welk moment van vandaag jullie wilden bewaren. Dan onthoudt de beek het.</p>
- <div class="tweetal"><div><span>Onderweg</span><b>${Math.floor(min/60)}:${String(min%60).padStart(2,'0')}</b></div>${S.meters>500?`<div><span>Gelopen</span><b>${(S.meters/1000).toFixed(1).replace('.',',')} km</b></div>`:''}<div><span>Hints</span><b>${S.tHint+S.hulp}</b></div></div>${album()}
+ <div class="tweetal"><div><span>Onderweg</span><b>${Math.floor(min/60)}:${String(min%60).padStart(2,'0')}</b></div>${S.meters>500?`<div><span>Gelopen</span><b>${(S.meters/1000).toFixed(1).replace('.',',')} km</b></div>`:''}<div><span>Glans</span><b>${glansTot()}/24</b></div></div><p>${glansTot()>21?'Zo helder heb ik ze nog nooit gezien.':glansTot()>15?'Bijna alles glinstert. Mooi gedaan.':'Een beetje dof, maar ze zijn er weer. Daar ging het om.'}</p>${album()}
  <h3>Wat is echt en wat niet?</h3>${BRONNEN.map(b=>`<small>${b}</small>`).join('')}<button id="nw">Opnieuw spelen</button><p class="fout" id="f"></p></div>`;$('#nw').onclick=()=>{if(!tmp.w){tmp.w=1;$('#f').textContent='Dit wist jullie tocht en foto’s. Tik nog een keer om opnieuw te beginnen.';return}S=LEEG();tab='pad';tmp={};bewaar();teken()}}
 const album=()=>S.fotos.length?`<h3>Jullie foto’s</h3><div class="album">${S.fotos.map(f=>`<figure><img src="${f.d}" alt="${esc(f.c)}"><figcaption>${esc(f.c)}</figcaption></figure>`).join('')}</div>`:'';
 function tMars(m){const n=S.fase=='vondst'&&S.gestuurd['open'+S.i]?S.i+1:Math.max(0,Math.min(S.i,8)),g=Math.floor((Math.min(innerWidth,560)-40-3*12)/4);
- m.innerHTML=`<div class="vel vol"><h2>Gevonden</h2><p>${n?`${n} van de 8 herinneringen zijn terug.`:'Nog geen herinneringen. De eerste ligt al op jullie te wachten.'}</p><div class="glazen">${STOPS.map((s,k)=>k<n?druppel(s.id,g,s.l):`<span class="orb leeg" style="width:${g}px;height:${g}px"></span>`).join('')}</div>${STOPS.slice(0,n).map(s=>`<details><summary><b style="background:${s.kl}">${s.l}</b><span>${s.naam}<small>${s.jaar}</small></span></summary><p>${s.uit}</p></details>`).join('')}${Object.keys(JACHT).filter(k=>LEGS.some((l,i)=>l.b.some((b,j)=>b.jacht==k&&S.gestuurd['b'+i+'_'+j]))).map(k=>`<h3>${JACHT[k].t}</h3>${jachtHtml(k)}`).join('')}${album()}
+ m.innerHTML=`<div class="vel vol"><h2>Gevonden</h2><p>${n?`${n} van de 8 herinneringen zijn terug.`:'Nog geen herinneringen. De eerste ligt al op jullie te wachten.'}</p><div class="glazen">${STOPS.map((s,k)=>k<n?druppel(s.id,g,s.l):`<span class="orb leeg" style="width:${g}px;height:${g}px"></span>`).join('')}</div>${STOPS.slice(0,n).map(s=>`<details><summary><b style="background:${s.kl}">${s.l}</b><span>${s.naam}<small>${S.fase=='eind'?'jaartal vervaagd':s.jaar}</small></span></summary><p>${s.uit}</p></details>`).join('')}${Object.keys(JACHT).filter(k=>LEGS.some((l,i)=>l.b.some((b,j)=>b.jacht==k&&S.gestuurd['b'+i+'_'+j]))).map(k=>`<h3>${JACHT[k].t}</h3>${jachtHtml(k)}`).join('')}${album()}
  <h3>Instellingen</h3><div class="rij"><button id="gl">Geluid ${S.geluid?'uit':'aan'}</button><button id="lo">Locatie opnieuw zoeken</button></div></div>`;bindBer(m);$('#gl').onclick=()=>{S.geluid=S.geluid?0:1;bewaar();teken()};$('#lo').onclick=()=>{gpsFout=false;startGps();startKompas();ga('pad')}}
 addEventListener('resize',()=>{if(S.fase=='start'&&!tmp.naam||S.fase=='klaar')kijk('start')});
 // ---------- KAART ----------
